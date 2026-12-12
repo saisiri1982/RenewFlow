@@ -101,7 +101,14 @@ function isAuthorized(req: Request): boolean {
   return timingSafeEqual(expected, provided);
 }
 
-const app = createMcpExpressApp();
+const app = createMcpExpressApp({
+  host: "0.0.0.0",
+  allowedHosts: [
+    "renewflow-mcp.onrender.com",
+    "localhost",
+    "127.0.0.1"
+  ]
+});
 
 /* ---------------- ADD CONTRACT ---------------- */
 
